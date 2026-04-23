@@ -1,0 +1,180 @@
+const fs = require("fs");
+const path = require("path");
+const { slidesDir } = require("./paths");
+const { extractSlideSpec, materializeSlideSpec, validateSlideSpec } = require("./slide-specs");
+
+const structuredVariantField = "variants";
+
+function compareNames(left, right) {
+  return left.localeCompare(right, undefined, { numeric: true });
+}
+
+function readJson(fileName, fallback = null) {
+  try {
+    return JSON.parse(fs.readFileSync(fileName, "utf8"));
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function writeJson(fileName, value) {
+  fs.writeFileSync(fileName, `${JSON.stringify(value, null, 2)}\n`, "utf8");
+}
+
+function readStructuredSlideDocumentFile(fileName) {
+  const parsed = readJson(fileName, {});
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Structured slide JSON must contain an object");
+  }
+
+  return parsed;
+}
+
+function splitStructuredSlideDocument(document) {
+  const {
+    [structuredVariantField]: variants,
+    ...slideSpec
+  } = document || {};
+
+  return {
+    slideSpec,
+    variants: Array.isArray(variants) ? variants : []
+  };
+}
+
+function buildStructuredSlideDocument(slideSpec, variants) {
+  const document = {
+    ...validateSlideSpec(slideSpec)
+  };
+
+  if (Array.isArray(variants) && variants.length) {
+    document[structuredVariantField] = variants;
+  }
+
+  return document;
+}
+
+function extractTitle(source, fileName) {
+  if (fileName.endsWith(".json")) {
+    const parsed = readJson(source, {});
+    return parsed && parsed.title ? parsed.title : "";
+  }
+
+  const match = fs.readFileSync(source, "utf8").match(/title:\s*"([^"]+)"/);
+  return match ? match[1] : "";
+}
+
+function getSlideFiles() {
+  const allFiles = fs.readdirSync(slidesDir);
+  const jsonFiles = allFiles.filter((fileName) => /^slide-\d+\.json$/.test(fileName)).sort(compareNames);
+
+  if (jsonFiles.length) {
+    return jsonFiles;
+  }
+
+  return allFiles
+    .filter((fileName) => /^slide-\d+\.js$/.test(fileName))
+    .sort(compareNames);
+}
+
+function getSlides() {
+  return getSlideFiles().map((fileName, index) => {
+    const filePath = path.join(slidesDir, fileName);
+    const slideId = path.basename(fileName, path.extname(fileName));
+    const structured = fileName.endsWith(".json");
+
+    return {
+      fileName,
+      id: slideId,
+      index: index + 1,
+      path: filePath,
+      sourcePath: structured ? null : filePath,
+      structured,
+      title: extractTitle(filePath, fileName) || `Slide ${index + 1}`
+    };
+  });
+}
+
+function getSlide(slideId) {
+  const slide = getSlides().find((entry) => entry.id === slideId);
+  if (!slide) {
+    throw new Error(`Unknown slide: ${slideId}`);
+  }
+  return slide;
+}
+
+function readSlideSource(slideId) {
+  const slide = getSlide(slideId);
+  return fs.readFileSync(slide.path, "utf8");
+}
+
+function writeSlideSource(slideId, source) {
+  const slide = getSlide(slideId);
+  if (slide.structured) {
+    throw new Error("Raw source writes are disabled for structured JSON slides.");
+  }
+
+  fs.writeFileSync(slide.path, source, "utf8");
+  return slide;
+}
+
+function readSlideSpec(slideId) {
+  const slide = getSlide(slideId);
+
+  if (slide.structured) {
+    const { slideSpec } = splitStructuredSlideDocument(readStructuredSlideDocumentFile(slide.path));
+    return validateSlideSpec(slideSpec);
+  }
+
+  return extractSlideSpec(readSlideSource(slideId));
+}
+
+function writeSlideSpec(slideId, slideSpec) {
+  const slide = getSlide(slideId);
+  const validated = validateSlideSpec(slideSpec);
+
+  if (slide.structured) {
+    const currentDocument = readStructuredSlideDocumentFile(slide.path);
+    const { variants } = splitStructuredSlideDocument(currentDocument);
+    writeJson(slide.path, buildStructuredSlideDocument(validated, variants));
+    return slide;
+  }
+
+  const currentSource = readSlideSource(slideId);
+  writeSlideSource(slideId, materializeSlideSpec(currentSource, validated));
+  return slide;
+}
+
+function readStructuredSlideVariants(slideId) {
+  const slide = getSlide(slideId);
+  if (!slide.structured) {
+    return [];
+  }
+
+  const { variants } = splitStructuredSlideDocument(readStructuredSlideDocumentFile(slide.path));
+  return variants;
+}
+
+function writeStructuredSlideVariants(slideId, variants) {
+  const slide = getSlide(slideId);
+  if (!slide.structured) {
+    throw new Error("Structured slide variants are only available for JSON slides.");
+  }
+
+  const currentDocument = readStructuredSlideDocumentFile(slide.path);
+  const { slideSpec } = splitStructuredSlideDocument(currentDocument);
+  writeJson(slide.path, buildStructuredSlideDocument(slideSpec, variants));
+  return slide;
+}
+
+module.exports = {
+  getSlide,
+  getSlides,
+  readSlideSpec,
+  readSlideSource,
+  readStructuredSlideVariants,
+  writeSlideSpec,
+  writeStructuredSlideVariants,
+  writeSlideSource
+};

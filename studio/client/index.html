@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Presentation Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="masthead-copy">
+          <p class="eyebrow">Local Workbench</p>
+          <h1>Presentation Studio</h1>
+          <p class="masthead-summary">
+            Work against the real deck source, keep context close to the slides,
+            and iterate through a calmer local editing loop.
+          </p>
+        </div>
+
+        <div class="masthead-meta">
+          <div class="status-strip">
+            <div class="status-chip" id="build-status">Build idle</div>
+            <div class="status-chip" id="validation-status">Validation idle</div>
+            <div class="status-chip muted" id="selection-status">No slide selected</div>
+          </div>
+
+          <div class="button-row">
+            <button id="build-button">Rebuild deck</button>
+            <button id="validate-button" class="secondary">Validate geometry + text</button>
+            <button id="validate-render-button" class="secondary">Validate full render</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="editorial-flow">
+        <section class="preview-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2>Current slide</h2>
+            </div>
+            <div class="preview-meta">
+              <span id="selected-slide-label">Slide not selected</span>
+              <span id="preview-count">0 pages</span>
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <img id="active-preview" alt="Current slide preview">
+            <div class="preview-empty" id="preview-empty">Build the deck to load previews.</div>
+          </div>
+
+          <div class="thumb-rail" id="thumb-rail"></div>
+        </section>
+
+        <section class="workspace-section">
+          <article class="editorial-block">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Context</p>
+                <h2>Deck brief</h2>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Title</span>
+                <input id="deck-title" type="text">
+              </label>
+              <label class="field">
+                <span>Audience</span>
+                <input id="deck-audience" type="text">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Objective</span>
+              <textarea id="deck-objective"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <input id="deck-tone" type="text">
+            </label>
+
+            <label class="field">
+              <span>Constraints</span>
+              <textarea id="deck-constraints"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Theme brief</span>
+              <textarea id="deck-theme-brief"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Outline</span>
+              <textarea id="deck-outline"></textarea>
+            </label>
+
+            <div class="button-row compact">
+              <button id="save-deck-context-button" class="secondary">Save deck context</button>
+              <button id="ideate-deck-structure-button">Ideate presentation structure</button>
+            </div>
+          </article>
+
+          <article class="editorial-block">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Context</p>
+                <h2>Selected slide</h2>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Working title</span>
+                <input id="slide-title" type="text">
+              </label>
+              <label class="field">
+                <span>Layout hint</span>
+                <input id="slide-layout-hint" type="text">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Intent</span>
+              <textarea id="slide-intent"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Must include</span>
+              <textarea id="slide-must-include"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Speaker notes</span>
+              <textarea id="slide-notes"></textarea>
+            </label>
+
+            <div class="button-row compact">
+              <button id="save-slide-context-button">Save slide context</button>
+            </div>
+          </article>
+
+          <article class="editorial-block editorial-block-wide">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Workflow</p>
+                <h2>Deck Structure</h2>
+              </div>
+            </div>
+
+            <p class="section-note" id="deck-structure-note">
+              Generate dry-run presentation structures from the saved deck brief and outline, then apply one back to the outline when it reads right.
+            </p>
+
+            <div class="workflow-variants">
+              <div class="variant-list workflow-variant-list" id="deck-structure-list"></div>
+            </div>
+          </article>
+
+          <article class="editorial-block editorial-block-wide">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Workflow</p>
+                <h2>Slide Workflows</h2>
+              </div>
+            </div>
+
+            <p class="section-note">
+              Generate candidate slide sources from saved context, explore structural or theme directions, or rebalance the current slide into layout variants. The working slide stays unchanged until you apply one.
+            </p>
+
+            <div class="button-row compact">
+              <button id="ideate-slide-button">Ideate slide variants</button>
+              <button id="ideate-structure-button" class="secondary">Ideate structure variants</button>
+              <button id="ideate-theme-button" class="secondary">Ideate theme variants</button>
+              <button id="redo-layout-button" class="secondary">Redo layout variants</button>
+              <button id="check-llm-button" class="secondary">Check LLM provider</button>
+              <label class="toggle-option toggle-option-select">
+                <span>Generation mode</span>
+                <select id="ideate-generation-mode">
+                  <option value="auto">Auto</option>
+                  <option value="local">Local</option>
+                  <option value="llm">LLM</option>
+                </select>
+              </label>
+              <label class="toggle-option">
+                <input id="ideate-dry-run" type="checkbox">
+                <span>Dry run only</span>
+              </label>
+            </div>
+
+            <p class="llm-status-note" id="llm-status-note">
+              LLM provider status appears here after a verification check.
+            </p>
+
+            <p class="operation-note" id="operation-status">
+              Uses deck brief, slide intent, layout hint, notes, outline, and constraints as workflow inputs.
+            </p>
+
+            <div class="workflow-compare" id="workflow-compare">
+              <div class="section-heading section-heading-tight">
+                <div>
+                  <p class="eyebrow">Compare</p>
+                  <h2>Current vs Candidate</h2>
+                </div>
+              </div>
+
+              <p class="section-note" id="compare-empty">
+                Generate or select a variant to compare it against the current slide.
+              </p>
+
+              <div class="compare-grid" id="compare-grid" hidden>
+                <section class="compare-pane">
+                  <p class="eyebrow">Current</p>
+                  <h3 id="compare-current-label">Current slide</h3>
+                  <img class="compare-preview" id="compare-current-preview" alt="Current slide preview">
+                </section>
+
+                <section class="compare-pane">
+                  <p class="eyebrow">Candidate</p>
+                  <h3 id="compare-variant-label">Variant</h3>
+                  <p class="compare-meta" id="compare-variant-meta"></p>
+                  <img class="compare-preview" id="compare-variant-preview" alt="Variant preview">
+                </section>
+              </div>
+
+              <div class="compare-summary" id="compare-summary" hidden>
+                <div class="compare-stats" id="compare-stats"></div>
+                <div class="compare-change-summary" id="compare-change-summary"></div>
+                <div class="compare-source-grid" id="compare-source-grid"></div>
+                <div class="compare-highlights" id="compare-highlights"></div>
+                <div class="button-row compact compare-actions">
+                  <button id="compare-apply-button">Apply variant</button>
+                  <button id="compare-apply-validate-button" class="secondary">Apply + validate</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="workflow-variants">
+              <div class="section-heading section-heading-tight">
+                <div>
+                  <p class="eyebrow">Variants</p>
+                  <h2>Generated Options</h2>
+                </div>
+              </div>
+
+              <p class="section-note">
+                Generated alternatives appear here with their own preview images so you can compare and apply one without leaving the workflow area.
+              </p>
+
+              <div class="variant-list workflow-variant-list" id="variant-list"></div>
+            </div>
+          </article>
+
+          <article class="editorial-block editorial-block-wide">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Assistant</p>
+                <h2>Workflow Chat</h2>
+              </div>
+            </div>
+
+            <p class="section-note">
+              Use short requests to trigger guarded studio actions such as ideation and validation. The assistant keeps a local session log and routes through the same workflow controls as the rest of the app.
+            </p>
+
+            <div class="assistant-suggestions" id="assistant-suggestions"></div>
+            <div class="assistant-log" id="assistant-log"></div>
+
+            <label class="field">
+              <span>Assistant message</span>
+              <textarea id="assistant-input" placeholder="Ideate three dry-run variants for this slide."></textarea>
+            </label>
+
+            <div class="button-row compact">
+              <button id="assistant-send-button">Send to assistant</button>
+            </div>
+          </article>
+
+          <article class="editorial-block editorial-block-wide">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Slide Spec</p>
+                <h2>Structured draft</h2>
+              </div>
+            </div>
+
+            <p class="section-note">
+              Edit the active slide as JSON for supported slide families. The studio materializes that spec into source on the server so JavaScript stays out of the user-facing workflow.
+            </p>
+
+            <p class="section-note" id="slide-spec-status">
+              Slide spec status appears here after loading the selected slide.
+            </p>
+
+            <label class="field">
+              <span>Variant label</span>
+              <input id="variant-label" type="text" placeholder="Snapshot name">
+            </label>
+
+            <div class="button-row compact">
+              <button id="save-slide-spec-button">Save spec + rebuild</button>
+              <button id="capture-variant-button" class="secondary">Capture current as variant</button>
+            </div>
+
+            <label class="field field-grow">
+              <span>Slide spec JSON</span>
+              <textarea id="slide-spec-editor" spellcheck="false"></textarea>
+            </label>
+          </article>
+
+          <article class="editorial-block">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Validation</p>
+                <h2>Report</h2>
+              </div>
+            </div>
+
+            <pre class="report" id="report-box">No validation run yet.</pre>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
