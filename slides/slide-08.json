@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 8,
+  "title": "Crowberry and cranberry expand the map",
+  "eyebrow": "Species range",
+  "summary": "Secondary species matter because they show how wide the Finnish berry landscape really is.",
+  "bulletsTitle": "Two useful additions",
+  "bullets": [
+    {
+      "id": "other-bullet-1",
+      "title": "Crowberry marks poor northern or open sites",
+      "body": "Empetrum nigrum is common on heaths and nutrient-poor ground, with dark fruits and a strong flavonoid literature."
+    },
+    {
+      "id": "other-bullet-2",
+      "title": "Cranberry marks the wet end of the gradient",
+      "body": "Vaccinium oxycoccos is learned together with bog hollows and sphagnum-rich peatland microsites."
+    }
+  ],
+  "image": {
+    "fileName": "crowberry.jpg",
+    "caption": "Black crowberry at Blefjell, Norway.",
+    "credit": "Photo: Arnstein Rønning, Wikimedia Commons, CC BY 3.0."
+  },
+  "referencesNote": "Refs [17, 18]."
+}

@@ -1,39 +1,26 @@
 {
-  "type": "summary",
+  "type": "photo",
   "index": 4,
-  "title": "Next steps",
-  "eyebrow": "Summary",
-  "summary": "Starter path: build locally, reuse the shared primitives, and let the validators guard the PDF.",
-  "resourcesTitle": "Keep nearby",
+  "title": "Start with season and site",
+  "eyebrow": "Field logic",
+  "summary": "Beginners usually learn faster by asking when and where they are standing.",
+  "bulletsTitle": "What to notice first",
   "bullets": [
     {
-      "id": "summary-install",
-      "title": "Install dependencies",
-      "body": "Install once for pdfkit, pptxgenjs, and the deck validation tooling."
+      "id": "season-bullet-1",
+      "title": "Ripening shifts by latitude and weather",
+      "body": "Bilberry and cloudberry usually peak earlier than lingonberry and cranberry, but frost and summer warmth can move the schedule."
     },
     {
-      "id": "summary-build",
-      "title": "Build the deck",
-      "body": "Run npm run build to regenerate the deck PDF after slide or helper changes."
-    },
-    {
-      "id": "summary-validate",
-      "title": "Validate visual changes",
-      "body": "Refresh the render baseline after intentional visual changes, then rerun the quality gate."
+      "id": "season-bullet-2",
+      "title": "Everyman’s rights make practice possible",
+      "body": "Most people can pick berries without asking landowners, though protected areas can still set local limits."
     }
   ],
-  "resources": [
-    {
-      "id": "summary-output",
-      "title": "Local build output",
-      "body": "slides/output/demo-presentation.pdf",
-      "bodyFontSize": 11.2
-    },
-    {
-      "id": "summary-gate",
-      "title": "Approval surface",
-      "body": "generator/render-baseline/ plus npm run quality:gate",
-      "bodyFontSize": 10.6
-    }
-  ]
+  "image": {
+    "fileName": "berry-rake.jpg",
+    "caption": "Berry-picking rake with lingonberries in Taipalsaari, Finland.",
+    "credit": "Photo: Vuo, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "referencesNote": "Refs [1, 3, 4, 6]."
 }

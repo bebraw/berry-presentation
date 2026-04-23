@@ -752,6 +752,7 @@ module.exports = {
   SLIDE_BOUNDS,
   contrastRatio,
   createSlideCanvas,
+  getImageDimensions,
   normalizeText,
   validateCaptionSpacing,
   validateGeometry,

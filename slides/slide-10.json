@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 10,
+  "title": "Berries are ecosystem components",
+  "eyebrow": "Ecosystem role",
+  "summary": "These shrubs feed wildlife and help structure the boreal field layer.",
+  "bulletsTitle": "Ecological reading",
+  "bullets": [
+    {
+      "id": "ecology-bullet-1",
+      "title": "A good berry year is ecological, not only culinary",
+      "body": "Flowering, pollination, canopy structure, and summer weather determine how much potential crop becomes fruit."
+    },
+    {
+      "id": "ecology-bullet-2",
+      "title": "People harvest only part of the crop",
+      "body": "Yield studies separate the biological crop from the smaller share that is actually collected."
+    }
+  ],
+  "image": {
+    "fileName": "boreal-forest-finland.jpg",
+    "caption": "Boreal forest habitat with berry shrubs in the field layer.",
+    "credit": "Photo: EtäKärppä, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "referencesNote": "Refs [3-5, 14, 16]."
+}

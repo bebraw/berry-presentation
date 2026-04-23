@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 7,
+  "title": "Cloudberry belongs to peatlands",
+  "eyebrow": "Species profile",
+  "summary": "Rubus chamaemorus is the northern prestige berry of bogs, fens, and unstable weather.",
+  "bulletsTitle": "Why cloudberry feels different",
+  "bullets": [
+    {
+      "id": "cloudberry-bullet-1",
+      "title": "The habitat shift is the key lesson",
+      "body": "Cloudberry moves the lecture from closed forest understories to wet open peatland systems."
+    },
+    {
+      "id": "cloudberry-bullet-2",
+      "title": "Yield depends visibly on pollination and frost",
+      "body": "Male and female flowers occur on separate plants, and fruiting is vulnerable to early-season weather."
+    }
+  ],
+  "image": {
+    "fileName": "cloudberry.jpg",
+    "caption": "Cloudberry in autumn.",
+    "credit": "Photo: Arnstein Rønning, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "referencesNote": "Refs [9, 12, 13, 17]."
+}

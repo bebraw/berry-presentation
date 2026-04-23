@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 12,
+  "title": "Future supply: climate and management",
+  "eyebrow": "Change over time",
+  "summary": "Berry abundance is a moving target rather than a fixed national resource.",
+  "bulletsTitle": "What recent research suggests",
+  "bullets": [
+    {
+      "id": "future-bullet-1",
+      "title": "Weather affects both quantity and quality",
+      "body": "Temperature, frost, and light influence flowering, ripening, and fruit chemistry."
+    },
+    {
+      "id": "future-bullet-2",
+      "title": "Management can outweigh climate in models",
+      "body": "Finnish ecosystem-service modelling suggests forest management regime can matter more than climate scenario for future berry supply."
+    }
+  ],
+  "image": {
+    "fileName": "boreal-forest-finland.jpg",
+    "caption": "Forest condition shapes the berry forecast.",
+    "credit": "Photo: EtäKärppä, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "referencesNote": "Refs [5, 14-16]."
+}

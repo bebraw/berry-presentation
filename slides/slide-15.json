@@ -1,0 +1,23 @@
+{
+  "type": "references",
+  "index": 15,
+  "title": "References I",
+  "eyebrow": "Sources",
+  "summary": "Ecology, access rights, monitoring, yield, and nutritional data used in the lecture.",
+  "columns": [
+    [
+      "[1] Metsähallitus. Everyman’s Rights. Official Finnish guidance on berry picking access.",
+      "[2] Pouta, Sievänen, Neuvonen. 2006. Recreational wild berry picking in Finland. Society & Natural Resources 19(4).",
+      "[3] Luke. Berrymachine project page. Berry monitoring forests and forecast workflow.",
+      "[4] Turtiainen, Salo, Saastamoinen. 2011. Bilberry and cowberry yield and utilisation in Finland. Silva Fennica 45(2).",
+      "[5] Turtiainen, Miina, Salo, Hotanen. 2016. Annual variation in bilberry yield in Finland. Silva Fennica 50(4)."
+    ],
+    [
+      "[6] Tahvanainen, Miina, Kurttila. 2019. Climatic and economic factors affecting annual wild berry supply in Finland. Forests 10(5):385.",
+      "[7] Fineli / THL. Bilberry (Vaccinium myrtillus), raw food composition entry.",
+      "[8] Fineli / THL. Lingonberry (Vaccinium vitis-idaea), raw food composition entry.",
+      "[9] Fineli / THL. Cloudberry (Rubus chamaemorus), raw food composition entry."
+    ]
+  ],
+  "note": "Photo credits appear on each slide."
+}

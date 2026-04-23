@@ -1,0 +1,23 @@
+{
+  "type": "references",
+  "index": 16,
+  "title": "References II",
+  "eyebrow": "Sources",
+  "summary": "Bioactive compound profiles, pollination, climate-management interactions, and wider berry literature.",
+  "columns": [
+    [
+      "[10] Lätti, Riihinen, Jaakola. 2011. Phenolic compounds in a bilberry-lingonberry hybrid. Phytochemistry 72(8).",
+      "[11] Ho et al. 2017. Nordic berry extracts, glucose uptake, and enzyme inhibition. Molecules 22(10):1806.",
+      "[12] Pemmari et al. 2022. Cloudberry supplementation and metabolic inflammation. Nutrients 14(18):3846.",
+      "[13] Brown, McNeil. 2009. Pollination ecology of dioecious cloudberry. American Journal of Botany 96(6).",
+      "[14] Manninen et al. 2025. Bilberry fruit quality in boreal forests. Forest Ecology and Management 596."
+    ],
+    [
+      "[15] Triviño et al. 2023. Future boreal ecosystem services: management versus climate. Global Change Biology 29(6).",
+      "[16] Venäläinen et al. 2020. Climate-change risks to boreal forests and forestry in Finland. Global Change Biology 26(8).",
+      "[17] Narwojsz et al. 2019. Wild-grown cranberry phenolics and activity. Plant Foods for Human Nutrition 74(3).",
+      "[18] Jurikova et al. 2016. Black crowberry flavonoids and health-promoting activity. Molecules 21(12):1685."
+    ]
+  ],
+  "note": "Wikimedia Commons licenses are stated on-slide."
+}

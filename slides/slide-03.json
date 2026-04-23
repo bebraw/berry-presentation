@@ -1,48 +1,26 @@
 {
-  "type": "content",
+  "type": "photo",
   "index": 3,
-  "title": "Why this setup works",
-  "eyebrow": "Signals",
-  "summary": "Repeatability comes from native PDF rendering, explicit slide modules, and a render-based gate.",
-  "signalsTitle": "Migration signals",
-  "guardrailsTitle": "Operational guardrails",
-  "signals": [
+  "title": "Why Finland is a berry country",
+  "eyebrow": "Landscape ecology",
+  "summary": "Boreal forests, peatlands, summer light, and open picking rights make berries unusually visible in Finland.",
+  "bulletsTitle": "Core idea",
+  "bullets": [
     {
-      "id": "signal-slides",
-      "label": "Slides",
-      "value": 0.94
+      "id": "landscape-bullet-1",
+      "title": "Berry abundance comes from habitat diversity",
+      "body": "Bilberry and lingonberry dominate forest understories, while cloudberry and cranberry pull the lecture into peatlands."
     },
     {
-      "id": "signal-runtime",
-      "label": "Runtime",
-      "value": 0.89
-    },
-    {
-      "id": "signal-layout",
-      "label": "Layout",
-      "value": 0.91
-    },
-    {
-      "id": "signal-validation",
-      "label": "Validation",
-      "value": 0.87
+      "id": "landscape-bullet-2",
+      "title": "Berry years are monitored, not guessed",
+      "body": "Luke uses monitoring forests and observation squares, so berry seasons are tracked as field events."
     }
   ],
-  "guardrails": [
-    {
-      "id": "guardrail-modules",
-      "label": "slide modules",
-      "value": "4"
-    },
-    {
-      "id": "guardrail-build",
-      "label": "PDF build path",
-      "value": "1"
-    },
-    {
-      "id": "guardrail-pptx",
-      "label": "PPTX outputs",
-      "value": "0"
-    }
-  ]
+  "image": {
+    "fileName": "boreal-forest-finland.jpg",
+    "caption": "Boreal forest in Mietoinen, Finland.",
+    "credit": "Photo: EtäKärppä, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "referencesNote": "Refs [1-3]."
 }

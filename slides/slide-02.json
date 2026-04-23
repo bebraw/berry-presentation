@@ -1,25 +1,25 @@
 {
   "type": "toc",
   "index": 2,
-  "title": "Demo outline",
+  "title": "Lecture map",
   "eyebrow": "Contents",
-  "summary": "Content stays in slides/. The generator owns shared layout, rendering, and validation.",
-  "note": "Deck structure stays declarative: slide files describe content, while the runtime handles layout, rendering, and guardrails.",
+  "summary": "We move from habitat and seasonality to species profiles, then to chemistry, harvesting, and future change.",
+  "note": "The structure is habitat-first: once the audience reads site type and season, the species list becomes easier to remember.",
   "cards": [
     {
-      "id": "outline-structure",
-      "title": "Structure",
-      "body": "Each slide exports a single create function and keeps slide-specific content local."
+      "id": "outline-ecology",
+      "title": "Ecology and access",
+      "body": "Why Finnish forests and mires produce berry-rich understories, and why picking rights matter culturally."
     },
     {
-      "id": "outline-theme",
-      "title": "Shared system",
-      "body": "Theme, helpers, and layout frames define the shared visual system and spacing rules."
+      "id": "outline-species",
+      "title": "Species profiles",
+      "body": "Bilberry, lingonberry, cloudberry, and the wider spectrum of crowberry and cranberry."
     },
     {
-      "id": "outline-output",
-      "title": "Output path",
-      "body": "Build writes a PDF, while geometry, text, and render checks catch drift early."
+      "id": "outline-systems",
+      "title": "Harvest systems",
+      "body": "Monitoring, yield variation, commercial use, and the management-climate pressures shaping future supply."
     }
   ]
 }

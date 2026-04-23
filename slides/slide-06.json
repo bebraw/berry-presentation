@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 6,
+  "title": "Lingonberry is tougher and tarter",
+  "eyebrow": "Species profile",
+  "summary": "Vaccinium vitis-idaea thrives on poorer sites and fills a different culinary niche than bilberry.",
+  "bulletsTitle": "How it differs from bilberry",
+  "bullets": [
+    {
+      "id": "lingonberry-bullet-1",
+      "title": "It tolerates leaner forest conditions",
+      "body": "Lingonberry remains common on drier, poorer, and brighter sites than the typical bilberry forest floor."
+    },
+    {
+      "id": "lingonberry-bullet-2",
+      "title": "Its chemistry and use differ",
+      "body": "The fruit is more acidic, widely preserved, and chemically distinct from bilberry rather than a red version of it."
+    }
+  ],
+  "image": {
+    "fileName": "lingonberries-finland.jpg",
+    "caption": "Lingonberries in Padasjoki, Finland.",
+    "credit": "Photo: Tiia Monto, Wikimedia Commons, CC BY-SA 4.0."
+  },
+  "referencesNote": "Refs [4, 8, 10]."
+}

@@ -1,10 +1,13 @@
+const path = require("path");
 const {
   addAccentRule,
   addBulletItem,
   addCompactCard,
   addPageBadge,
   addPanel,
-  addSectionTitle
+  addReferenceNote,
+  addSectionTitle,
+  addStatChip
 } = require("../generator/helpers");
 const {
   boxBelow,
@@ -12,13 +15,96 @@ const {
   centeredTextBlock,
   createFrame,
   createFrame: makeFrame,
+  fitContainBox,
   insetFrame,
   sectionContentFrame,
   splitColumns,
   stackInFrame
 } = require("../generator/layout");
 const { fontFace } = require("../generator/theme");
-const { createSlideCanvas } = require("../generator/validation");
+const { createSlideCanvas, getImageDimensions } = require("../generator/validation");
+
+function resolveSlideImage(fileName) {
+  return path.join(__dirname, "imgs", fileName);
+}
+
+function addPhotoBlock(canvas, pres, theme, options = {}) {
+  const { frame, id, image } = options;
+  const panelId = `${id}-media`;
+  const captionGap = 0.14;
+  const captionHeight = image.caption ? 0.3 : 0;
+  const creditGap = image.caption && image.credit ? 0.04 : 0;
+  const creditHeight = image.credit ? 0.2 : 0;
+  const footerHeight = captionHeight + creditGap + creditHeight;
+  const imageFrame = createFrame({
+    x: frame.x + 0.18,
+    y: frame.y + 0.18,
+    w: frame.w - 0.36,
+    h: frame.h - 0.36 - footerHeight - (footerHeight ? captionGap : 0)
+  });
+  const imagePath = resolveSlideImage(image.fileName);
+  const dimensions = getImageDimensions(imagePath);
+  const imageBox = fitContainBox(imageFrame, {
+    alignX: "center",
+    alignY: "top",
+    contentHeight: dimensions ? dimensions.height : imageFrame.h,
+    contentWidth: dimensions ? dimensions.width : imageFrame.w
+  });
+
+  addPanel(canvas, pres, theme, `${panelId}-panel`, {
+    fillColor: "FFFFFF",
+    group: panelId,
+    h: frame.h,
+    lineColor: theme.light,
+    w: frame.w,
+    x: frame.x,
+    y: frame.y
+  });
+
+  canvas.addImage(`${panelId}-image`, {
+    h: imageBox.h,
+    path: imagePath,
+    w: imageBox.w,
+    x: imageBox.x,
+    y: imageBox.y
+  }, {
+    group: panelId
+  });
+
+  let footerY = imageFrame.y + imageFrame.h + captionGap;
+
+  if (image.caption) {
+    canvas.addText(`${panelId}-caption`, image.caption, {
+      x: frame.x + 0.18,
+      y: footerY,
+      w: frame.w - 0.36,
+      h: 0.3,
+      color: theme.primary,
+      fontFace,
+      fontSize: 9.2,
+      bold: true,
+      margin: 0
+    }, {
+      group: panelId
+    });
+    footerY += 0.22;
+  }
+
+  if (image.credit) {
+    canvas.addText(`${panelId}-credit`, image.credit, {
+      x: frame.x + 0.18,
+      y: footerY,
+      w: frame.w - 0.36,
+      h: 0.2,
+      color: theme.muted,
+      fontFace,
+      fontSize: 8.7,
+      margin: 0
+    }, {
+      group: panelId
+    });
+  }
+}
 
 function createCoverSlide(pres, theme, slideSpec, options = {}) {
   const canvas = createSlideCanvas(pres, slideSpec, options);
@@ -554,6 +640,201 @@ function createSummarySlide(pres, theme, slideSpec, options = {}) {
   return canvas.finalize();
 }
 
+function createPhotoSlide(pres, theme, slideSpec, options = {}) {
+  const canvas = createSlideCanvas(pres, slideSpec, options);
+  const { slide } = canvas;
+  slide.background = { color: theme.bg };
+
+  addSectionTitle(
+    canvas,
+    theme,
+    slideSpec.eyebrow,
+    slideSpec.title,
+    slideSpec.summary
+  );
+
+  const contentFrame = sectionContentFrame({
+    bottom: 4.98,
+    hasBody: true,
+    right: 9.34
+  });
+  const columns = splitColumns(contentFrame, {
+    gap: 0.42,
+    leftWidth: 4.16
+  });
+
+  let cursorY = columns.left.y;
+
+  if (Array.isArray(slideSpec.facts) && slideSpec.facts.length) {
+    const factsPerRow = slideSpec.facts.length >= 4
+      ? 4
+      : slideSpec.facts.length === 3
+        ? 3
+        : slideSpec.facts.length;
+    const factGap = 0.12;
+    const factWidth = (columns.left.w - (factGap * (factsPerRow - 1))) / factsPerRow;
+    const compactFacts = factsPerRow >= 3;
+
+    slideSpec.facts.forEach((fact, index) => {
+      const row = Math.floor(index / factsPerRow);
+      const column = index % factsPerRow;
+      addStatChip(canvas, pres, theme, {
+        id: fact.id,
+        label: fact.label,
+        labelFontSize: compactFacts ? 7.4 : 9.2,
+        value: fact.value,
+        valueFontSize: compactFacts ? 10.8 : 14.5,
+        w: factWidth,
+        x: columns.left.x + (column * (factWidth + factGap)),
+        y: cursorY + (row * 0.72)
+      });
+    });
+
+    cursorY += (Math.ceil(slideSpec.facts.length / factsPerRow) * 0.72) + 0.06;
+  }
+
+  if (slideSpec.bulletsTitle) {
+    canvas.addText(`${slideSpec.index}-bullets-title`, slideSpec.bulletsTitle, {
+      x: columns.left.x,
+      y: cursorY,
+      w: columns.left.w,
+      h: 0.22,
+      allCaps: true,
+      bold: true,
+      charSpace: 1,
+      color: theme.secondary,
+      fontFace,
+      fontSize: 10.6,
+      margin: 0
+    }, {
+      group: `slide-${slideSpec.index}-bullets`
+    });
+    cursorY += 0.28;
+  }
+
+  const bulletLayout = stackInFrame(createFrame({
+    x: columns.left.x,
+    y: cursorY,
+    w: columns.left.w,
+    h: columns.left.y + columns.left.h - cursorY - 0.16
+  }), slideSpec.bullets.map((item) => ({
+    ...item,
+    height: bulletItemHeight({
+      body: item.body,
+      bodyH: 0.52
+    }) + 0.04
+  })), {
+    gap: 0.14,
+    justify: "top"
+  });
+
+  bulletLayout.forEach((item) => {
+    addBulletItem(canvas, pres, theme, {
+      body: item.body,
+      bodyFontSize: 9.7,
+      bodyH: 0.52,
+      bodyOffset: 0.28,
+      id: item.id,
+      title: item.title,
+      titleFontSize: 11.2,
+      w: item.w,
+      x: item.x,
+      y: item.y
+    });
+  });
+
+  addPhotoBlock(canvas, pres, theme, {
+    frame: columns.right,
+    id: `slide-${slideSpec.index}`,
+    image: slideSpec.image
+  });
+
+  if (slideSpec.referencesNote) {
+    addReferenceNote(canvas, theme, slideSpec.referencesNote, {
+      group: `slide-${slideSpec.index}-refs`,
+      w: columns.left.w,
+      x: columns.left.x,
+      y: 5.12
+    });
+  }
+
+  addPageBadge(canvas, pres, theme, slideSpec.index);
+  return canvas.finalize();
+}
+
+function createReferencesSlide(pres, theme, slideSpec, options = {}) {
+  const canvas = createSlideCanvas(pres, slideSpec, options);
+  const { slide } = canvas;
+  slide.background = { color: theme.bg };
+
+  addSectionTitle(
+    canvas,
+    theme,
+    slideSpec.eyebrow,
+    slideSpec.title,
+    slideSpec.summary
+  );
+
+  const contentFrame = sectionContentFrame({
+    bottom: 5.0,
+    hasBody: true,
+    right: 9.34
+  });
+  const columns = splitColumns(contentFrame, {
+    gap: 0.34,
+    leftRatio: 0.5
+  });
+
+  [columns.left, columns.right].forEach((frame, index) => {
+    addPanel(canvas, pres, theme, `references-panel-${index + 1}`, {
+      fillColor: "FFFFFF",
+      group: `references-column-${index + 1}`,
+      h: frame.h,
+      lineColor: theme.light,
+      w: frame.w,
+      x: frame.x,
+      y: frame.y
+    });
+  });
+
+  canvas.addText("references-column-1", slideSpec.columns[0].join("\n\n"), {
+    x: columns.left.x + 0.18,
+    y: columns.left.y + 0.18,
+    w: columns.left.w - 0.36,
+    h: columns.left.h - 0.32,
+    color: theme.primary,
+    fontFace,
+    fontSize: 8.9,
+    margin: 0
+  }, {
+    group: "references-column-1"
+  });
+
+  canvas.addText("references-column-2", slideSpec.columns[1].join("\n\n"), {
+    x: columns.right.x + 0.18,
+    y: columns.right.y + 0.18,
+    w: columns.right.w - 0.36,
+    h: columns.right.h - 0.32,
+    color: theme.primary,
+    fontFace,
+    fontSize: 8.9,
+    margin: 0
+  }, {
+    group: "references-column-2"
+  });
+
+  if (slideSpec.note) {
+    addReferenceNote(canvas, theme, slideSpec.note, {
+      group: `slide-${slideSpec.index}-note`,
+      w: 8.72,
+      x: 0.62
+    });
+  }
+
+  addPageBadge(canvas, pres, theme, slideSpec.index);
+  return canvas.finalize();
+}
+
 function createSlideFromSpec(pres, theme, slideSpec, options = {}) {
   switch (slideSpec.type) {
     case "cover":
@@ -562,6 +843,10 @@ function createSlideFromSpec(pres, theme, slideSpec, options = {}) {
       return createTocSlide(pres, theme, slideSpec, options);
     case "content":
       return createContentSlide(pres, theme, slideSpec, options);
+    case "photo":
+      return createPhotoSlide(pres, theme, slideSpec, options);
+    case "references":
+      return createReferencesSlide(pres, theme, slideSpec, options);
     case "summary":
       return createSummarySlide(pres, theme, slideSpec, options);
     default:

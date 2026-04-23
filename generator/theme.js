@@ -1,22 +1,22 @@
 const theme = {
-  primary: "183153",
-  secondary: "275d8c",
-  accent: "f28f3b",
-  muted: "56677c",
-  light: "d7e6f5",
-  bg: "f5f8fc",
-  panel: "f8fbfe",
-  slideCount: 4,
-  progressTrack: "d7e6f5",
-  progressFill: "275d8c"
+  primary: "173A2F",
+  secondary: "4E6B3D",
+  accent: "8A2332",
+  muted: "5B6B62",
+  light: "D8E4D8",
+  bg: "F3F7F2",
+  panel: "FBFDF9",
+  slideCount: 16,
+  progressTrack: "D8E4D8",
+  progressFill: "8A2332"
 };
 
 const deckMeta = {
-  title: "Presentation Template Demo",
-  subtitle: "A small runnable deck built around the pdf-slide-generator skill",
+  title: "Berries of Finnish Forests",
+  subtitle: "An academic lecture on ecology, species, harvesting, and research",
   author: "OpenAI Codex",
-  company: "presentation-template",
-  subject: "Demonstration presentation"
+  company: "berry-presentation",
+  subject: "Lecture on wild berries available in Finnish forests"
 };
 
 const displayFont = "Avenir Next";

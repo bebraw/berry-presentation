@@ -1,0 +1,39 @@
+{
+  "type": "summary",
+  "index": 14,
+  "title": "Takeaways",
+  "eyebrow": "Close",
+  "summary": "Finnish wild berries make most sense when habitat, season, chemistry, and human use are read together.",
+  "resourcesTitle": "Keep nearby",
+  "bullets": [
+    {
+      "id": "takeaway-habitat",
+      "title": "Think habitat before species",
+      "body": "Forest-floor berries and mire berries belong to different ecological stories, so site type is the first useful frame."
+    },
+    {
+      "id": "takeaway-profile",
+      "title": "Use the flagship trio to organize memory",
+      "body": "Bilberry explains the boreal understory, lingonberry the tougher drier sites, and cloudberry the peatland story."
+    },
+    {
+      "id": "takeaway-systems",
+      "title": "Do not separate biology from society",
+      "body": "Public access rights, monitoring systems, household traditions, and markets all shape what 'available berries' means."
+    }
+  ],
+  "resources": [
+    {
+      "id": "takeaway-scientific-names",
+      "title": "Core species names",
+      "body": "Vaccinium myrtillus, V. vitis-idaea, Rubus chamaemorus",
+      "bodyFontSize": 10.5
+    },
+    {
+      "id": "takeaway-research-questions",
+      "title": "Open research lenses",
+      "body": "Yield, management, hydrology, pollination, and processing",
+      "bodyFontSize": 9.8
+    }
+  ]
+}

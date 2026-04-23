@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 5,
+  "title": "Bilberry is the core forest berry",
+  "eyebrow": "Species profile",
+  "summary": "Vaccinium myrtillus is the benchmark species for Finnish wild berries.",
+  "bulletsTitle": "Why bilberry matters",
+  "bullets": [
+    {
+      "id": "bilberry-bullet-1",
+      "title": "It differs from cultivated blueberry",
+      "body": "Bilberry is dark inside as well as outside, which affects staining, processing, and field identification."
+    },
+    {
+      "id": "bilberry-bullet-2",
+      "title": "It drives much of the research",
+      "body": "Bilberry is strongly tied to boreal understories and dominates Nordic work on anthocyanins, fruit quality, and berry products."
+    }
+  ],
+  "image": {
+    "fileName": "bilberry-fruit.jpg",
+    "caption": "Bilberry fruits at Store Mosse, Sweden.",
+    "credit": "Photo: MAKY.OREL, Wikimedia Commons, CC0 1.0."
+  },
+  "referencesNote": "Refs [5, 7, 10, 14]."
+}

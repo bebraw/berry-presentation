@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 9,
+  "title": "The chemistry is species-specific",
+  "eyebrow": "Nutrition and bioactives",
+  "summary": "Wild berries are low-energy foods, but their phenolic profiles differ sharply by species.",
+  "bulletsTitle": "A cautious chemistry summary",
+  "bullets": [
+    {
+      "id": "chemistry-bullet-1",
+      "title": "Composition, not calories, drives attention",
+      "body": "Fineli values show modest energy density, but fiber, vitamins, and phenolic compounds make these berries scientifically interesting."
+    },
+    {
+      "id": "chemistry-bullet-2",
+      "title": "The dominant compounds change by species",
+      "body": "Bilberry emphasizes anthocyanins, lingonberry and cranberry proanthocyanidins, cloudberry ellagitannins, and crowberry flavonoids."
+    }
+  ],
+  "image": {
+    "fileName": "cranberry.jpg",
+    "caption": "Small cranberry in peatland vegetation.",
+    "credit": "Photo: Espirat, Wikimedia Commons, CC BY-SA 4.0."
+  },
+  "referencesNote": "Refs [7-12, 17, 18]."
+}

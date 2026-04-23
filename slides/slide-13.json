@@ -1,0 +1,25 @@
+{
+  "type": "toc",
+  "index": 13,
+  "title": "How to read a Finnish berry landscape",
+  "eyebrow": "Synthesis",
+  "summary": "For first-time learners, three questions usually do more work than memorizing a long species list.",
+  "note": "Ask site type first, season second, and fruit cues third. Habitat-first identification is often faster than name-first memorization.",
+  "cards": [
+    {
+      "id": "synthesis-site",
+      "title": "1. What is the site?",
+      "body": "Fresh conifer forest, dry heath, bog hollow, or open mire usually narrows the likely berry set immediately."
+    },
+    {
+      "id": "synthesis-season",
+      "title": "2. What time is it?",
+      "body": "Bilberry and cloudberry usually peak earlier than lingonberry and cranberry, but weather can still shift the schedule."
+    },
+    {
+      "id": "synthesis-cues",
+      "title": "3. What is the cue?",
+      "body": "Blue flesh, evergreen leaves, amber bog fruits, or black heath berries become useful once tied back to habitat."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "photo",
+  "index": 11,
+  "title": "Harvesting joins recreation and industry",
+  "eyebrow": "Human use",
+  "summary": "Finnish berry use combines household foraging, commercial buying, and formal monitoring.",
+  "bulletsTitle": "Social and economic structure",
+  "bullets": [
+    {
+      "id": "harvest-bullet-1",
+      "title": "Berry picking is still culturally widespread",
+      "body": "Finnish research treats berry picking as a major recreational practice linked to rural life and household food."
+    },
+    {
+      "id": "harvest-bullet-2",
+      "title": "Total yield is far larger than the collected share",
+      "body": "National crop estimates are huge, but only a modest proportion of the biological yield has historically been harvested."
+    }
+  ],
+  "image": {
+    "fileName": "berry-rake.jpg",
+    "caption": "Berry-picking tools bridge household and larger-scale harvest.",
+    "credit": "Photo: Vuo, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "referencesNote": "Refs [2-6]."
+}
